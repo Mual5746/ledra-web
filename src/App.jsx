@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { ArrowDown, ArrowUpRight, Menu, X, Sparkles, Volume2, VolumeX, Server, Users, ShieldCheck, Cloud, Code2, FileText } from 'lucide-react';
 import MediaReveal from './MediaReveal.jsx';
 import { useScrollFx } from './scrollFx.js';
+import { assetUrl, contactUrl } from './paths.js';
 const ContactPage = lazy(() => import('./ContactPage.jsx'));
 const AboutMark = lazy(() => import('./AboutMark.jsx'));
 // Start fetching the prism scene as the portfolio loads, before the intro needs it.
@@ -13,10 +14,10 @@ const deskSceneModule = import('./DeskScene.jsx');
 const DeskScene = lazy(() => deskSceneModule);
 
 const projects = [
-  { n: '01', title: 'Aktivitetsträdgården', type: 'Community · Fullstack', image: '/assets/activity.gif', poster: '/assets/posters/activity.png', description: 'Skapa aktiviteter, bjud in vänner, dela information och håll koll på vilka som deltar. Byggd med .NET, React och MobX.' },
-  { n: '02', title: 'FaceFinder AI', type: 'AI · Computer vision', image: '/assets/smartbrain.gif', poster: '/assets/posters/smartbrain.png', description: 'En app som använder Clarifais AI-modell för att hitta ansikten i bilder, med React i frontend och Node.js i backend.' },
-  { n: '03', title: 'Robo Friends', type: 'React · AI', image: '/assets/roboapp.gif', poster: '/assets/posters/roboapp.png', description: 'En lekfull app som samlar och organiserar information från webben med hjälp av AI och en responsiv React-upplevelse.' },
-  { n: '04', title: 'Ledra Lab', type: 'IT & AI · Innovation', image: '/assets/connection.gif', poster: '/assets/posters/connection.png', description: 'Ledras labb där vi testar nya idéer i skärningspunkten mellan AI, mjukvaruutveckling och digital design.' },
+  { n: '01', title: 'Aktivitetsträdgården', type: 'Community · Fullstack', image: assetUrl('assets/activity.gif'), poster: assetUrl('assets/posters/activity.png'), description: 'Skapa aktiviteter, bjud in vänner, dela information och håll koll på vilka som deltar. Byggd med .NET, React och MobX.' },
+  { n: '02', title: 'FaceFinder AI', type: 'AI · Computer vision', image: assetUrl('assets/smartbrain.gif'), poster: assetUrl('assets/posters/smartbrain.png'), description: 'En app som använder Clarifais AI-modell för att hitta ansikten i bilder, med React i frontend och Node.js i backend.' },
+  { n: '03', title: 'Robo Friends', type: 'React · AI', image: assetUrl('assets/roboapp.gif'), poster: assetUrl('assets/posters/roboapp.png'), description: 'En lekfull app som samlar och organiserar information från webben med hjälp av AI och en responsiv React-upplevelse.' },
+  { n: '04', title: 'Ledra Lab', type: 'IT & AI · Innovation', image: assetUrl('assets/connection.gif'), poster: assetUrl('assets/posters/connection.png'), description: 'Ledras labb där vi testar nya idéer i skärningspunkten mellan AI, mjukvaruutveckling och digital design.' },
 ];
 
 function useReveal() {
@@ -67,9 +68,9 @@ function Intro() {
 
 function Nav() {
   const [open, setOpen] = useState(false);
-  const links = [['Tjänster', '/#tjanster'], ['Case', '/#projects'], ['Om Ledra', '/#about'], ['Insikter', '/#insikter']];
+  const links = [['Tjänster', '#tjanster'], ['Case', '#projects'], ['Om Ledra', '#about'], ['Insikter', '#insikter']];
   return <header className="nav nav-fixed" data-nav><a className="brand" href="#top" aria-label="Ledra startsida"><LedraMark/><span>ledra</span></a>
-    <nav className={open ? 'nav-links open' : 'nav-links'}>{links.map(([name, href]) => <a onClick={() => setOpen(false)} href={href} key={name}>{name}</a>)}<a className="nav-contact" onClick={() => setOpen(false)} href="/contact">Kontakt <ArrowUpRight size={15}/></a></nav>
+    <nav className={open ? 'nav-links open' : 'nav-links'}>{links.map(([name, href]) => <a onClick={() => setOpen(false)} href={href} key={name}>{name}</a>)}<a className="nav-contact" onClick={() => setOpen(false)} href={contactUrl}>Kontakt <ArrowUpRight size={15}/></a></nav>
     <button className="menu-button" onClick={() => setOpen(!open)} aria-label={open ? 'Stäng meny' : 'Öppna meny'}>{open ? <X/> : <Menu/>}</button>
   </header>;
 }
@@ -82,7 +83,7 @@ function LedraMark({ size = 30 }) {
   </svg>;
 }
 
-const LEDRA_FILM = { sources: [['/assets/ledra-intro.webm', 'video/webm'], ['/assets/ledra-intro.mp4', 'video/mp4']], poster: '/assets/ledra-intro-poster.jpg', label: 'Ledra – Stay one step ahead', aspect: '600 / 560' };
+const LEDRA_FILM = { sources: [[assetUrl('assets/ledra-intro.webm'), 'video/webm'], [assetUrl('assets/ledra-intro.mp4'), 'video/mp4']], poster: assetUrl('assets/ledra-intro-poster.jpg'), label: 'Ledra – Stay one step ahead', aspect: '600 / 560' };
 function VideoModal({ onClose, film = LEDRA_FILM }) {
   const closeButton = useRef(null);
   const audio = useRef(null);
@@ -117,7 +118,7 @@ function VideoModal({ onClose, film = LEDRA_FILM }) {
       <video autoPlay muted loop playsInline poster={film.poster} aria-label={film.label}>
         {film.sources.map(([src, type]) => <source key={src} src={src} type={type}/>)}
       </video>
-      <audio ref={audio} src="/assets/song.mp3" loop preload="auto"/>
+      <audio ref={audio} src={assetUrl('assets/song.mp3')} loop preload="auto"/>
       <button className="video-modal-sound" onClick={toggleSound} aria-label={muted ? 'Slå på ljud' : 'Stäng av ljud'} aria-pressed={!muted}>
         {muted ? <VolumeX size={22}/> : <Volume2 size={22}/>}
       </button>
@@ -133,9 +134,9 @@ function Computer() {
   });
   const close = React.useCallback(() => setLarge(false), []);
   return <div className="computer-scene desk-scene">
-    {supportsWebGL ? <Suspense fallback={<div className="desk-loading"><img src="/assets/ledra-intro-poster.jpg" alt=""/><span>LADDAR SKRIVBORDET…</span></div>}>
+    {supportsWebGL ? <Suspense fallback={<div className="desk-loading"><img src={assetUrl('assets/ledra-intro-poster.jpg')} alt=""/><span>LADDAR SKRIVBORDET…</span></div>}>
       <DeskScene onOpen={() => setLarge(true)} paused={large}/>
-    </Suspense> : <img className="desk-fallback" src="/assets/ledra-intro-poster.jpg" alt="Ledras film på en retrodatorskärm"/>}
+    </Suspense> : <img className="desk-fallback" src={assetUrl('assets/ledra-intro-poster.jpg')} alt="Ledras film på en retrodatorskärm"/>}
     {large && createPortal(<VideoModal onClose={close}/>, document.body)}
   </div>;
 }
@@ -148,7 +149,7 @@ const problems = [
 ];
 
 
-const MEDIA_FILM = { sources: [['/assets/hero1.webm', 'video/webm'], ['/assets/hero1.mp4', 'video/mp4']], poster: '/assets/hero1-poster.jpg', label: 'Ledra i praktiken', aspect: '600 / 338' };
+const MEDIA_FILM = { sources: [[assetUrl('assets/hero1.webm'), 'video/webm'], [assetUrl('assets/hero1.mp4'), 'video/mp4']], poster: assetUrl('assets/hero1-poster.jpg'), label: 'Ledra i praktiken', aspect: '600 / 338' };
 
 /* Full-screen film that zooms out into the Ledra logo while you scroll (see MediaReveal.jsx). */
 function Media() {
@@ -196,7 +197,7 @@ function ProjectCard({ project }) {
   const [playing, setPlaying] = useState(false);
   return <article className="project-card reveal" onPointerEnter={() => setPlaying(true)} onPointerLeave={() => setPlaying(false)}>
     <div className="project-visual"><img src={playing ? project.image : project.poster} alt={`${project.title} — projektdemo`} loading="lazy"/><span className="project-kind">PROJECT&nbsp; {project.n}</span><span className="hover-play">{playing ? 'ANIMATION ↗' : 'HOVER TO PLAY ↗'}</span></div>
-    <div className="project-info"><span className="project-type">{project.type}</span><h3>{project.title}</h3><p>{project.description}</p><a href="/contact" aria-label={`Fråga om ${project.title}`}><ArrowUpRight size={17}/></a></div>
+    <div className="project-info"><span className="project-type">{project.type}</span><h3>{project.title}</h3><p>{project.description}</p><a href={contactUrl} aria-label={`Fråga om ${project.title}`}><ArrowUpRight size={17}/></a></div>
   </article>;
 }
 
@@ -214,7 +215,7 @@ const ABOUT_TEXT = 'Teknik ska inte bromsa er. Den ska ge er ett försprång. Le
 function App() {
   useReveal();
   useScrollFx();
-  if (window.location.pathname.replace(/\/$/, '') === '/contact') return <Suspense fallback={<div className="route-loading">LADDAR KONTAKTSIDAN…</div>}><ContactPage/></Suspense>;
+  if (window.location.hash === '#/contact') return <Suspense fallback={<div className="route-loading">LADDAR KONTAKTSIDAN…</div>}><ContactPage/></Suspense>;
   return <>
     <Intro/><Nav/>
     <main id="top">
@@ -224,7 +225,7 @@ function App() {
           <p>IT-konsulter och AI-lösningar som moderniserar era system – från idé till drift.</p>
           <ul className="hero-chips" aria-label="Ledras tjänster">{['Systemmodernisering','AI-implementering','Molnmigrering','IT-konsulter'].map(item=><li key={item}>{item}</li>)}</ul>
           <div className="hero-actions">
-            <a className="hero-cta" href="/contact">Boka ett samtal <ArrowUpRight size={17}/></a>
+            <a className="hero-cta" href={contactUrl}>Boka ett samtal <ArrowUpRight size={17}/></a>
             <a className="round-link" href="#projects"><span>Utforska våra projekt</span><i><ArrowDown size={17}/></i></a>
           </div>
           <div className="hero-trust">10+ års erfarenhet från bank, myndighet, sjukvård och telekom <span>[BEKRÄFTA]</span></div>
@@ -281,9 +282,9 @@ function App() {
       <Marquee reverse items={['Ett steg före','Från idé till drift','Ett team, hela stacken','Ingen jargong','Byggt i Uppsala']}/>
       <section id="arbetssatt" className="process section-pad"><div className="section-head reveal"><div><div className="eyebrow">ETT TYDLIGT SAMARBETE</div><h2>Så jobbar vi<span className="accent">.</span></h2></div><p>Ni vet vad som händer och varför, genom hela arbetet.</p></div><ol className="process-steps">{[['Kartlägg','Vi förstår era system, mål och förutsättningar.'],['Planera','Vi tar fram en tydlig plan, prioriterad efter nytta.'],['Bygg','Vi utvecklar i korta steg och visar arbetet löpande.'],['Driv och förbättra','Vi hjälper lösningen att fungera i drift och tar nästa steg tillsammans.']].map(([title,text],i)=><li className="reveal" key={title}><span>0{i+1}</span><h3>{title}</h3><p>{text}</p></li>)}</ol></section>
       <section id="insikter" className="expertise tilt-section section-pad"><div className="eyebrow">TEKNIK SOM MODERNISERAR</div><h2>Insikter<span className="accent">.</span></h2><p>Teknikval ska lösa verkliga problem. Här är några områden vi arbetar med.</p><div className="skill-grid">{['Docker','Kubernetes','Azure','.NET','AI, LLM & RAG','Kodöversättning med AI','IT-säkerhet','Observability'].map((skill,i)=><div className="skill reveal" key={skill}><span>0{i+1}</span><b>{skill}</b></div>)}</div></section>
-      <section id="contact" className="contact tilt-section section-pad"><div className="contact-orb"/><div className="eyebrow">LEDRA · UPPSALA</div><h2>Redo att ligga<br/><em>ett steg före?</em></h2><div className="contact-bottom"><p>Berätta vad som bromsar er eller vad ni vill utveckla.<br/>Vi börjar med ett samtal.</p><a href="/contact" className="contact-button">Boka ett kostnadsfritt samtal <ArrowUpRight size={18}/></a></div></section>
+      <section id="contact" className="contact tilt-section section-pad"><div className="contact-orb"/><div className="eyebrow">LEDRA · UPPSALA</div><h2>Redo att ligga<br/><em>ett steg före?</em></h2><div className="contact-bottom"><p>Berätta vad som bromsar er eller vad ni vill utveckla.<br/>Vi börjar med ett samtal.</p><a href={contactUrl} className="contact-button">Boka ett kostnadsfritt samtal <ArrowUpRight size={18}/></a></div></section>
     </main>
-    <footer><a className="brand" href="#top" aria-label="Ledra"><LedraMark size={26}/><span>ledra</span></a><span>© 2026 LEDRA · UPPSALA</span><nav aria-label="Sidfot"><a href="#tjanster">TJÄNSTER</a><a href="#projects">PROJEKT</a><a href="#insikter">INSIKTER</a><a href="/contact">KONTAKT</a></nav><a href="#top">TILL SIDANS BÖRJAN ↑</a></footer>
+    <footer><a className="brand" href="#top" aria-label="Ledra"><LedraMark size={26}/><span>ledra</span></a><span>© 2026 LEDRA · UPPSALA</span><nav aria-label="Sidfot"><a href="#tjanster">TJÄNSTER</a><a href="#projects">PROJEKT</a><a href="#insikter">INSIKTER</a><a href={contactUrl}>KONTAKT</a></nav><a href="#top">TILL SIDANS BÖRJAN ↑</a></footer>
   </>;
 }
 

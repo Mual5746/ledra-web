@@ -1,6 +1,7 @@
 import React, { Suspense, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { ContactShadows, Html, OrbitControls, useGLTF } from '@react-three/drei';
+import { assetUrl } from './paths.js';
 
 function Pin({ children, position, color }) {
   return <Html position={position} center distanceFactor={7} occlude>
@@ -10,7 +11,7 @@ function Pin({ children, position, color }) {
 
 function Earth() {
   const spin = useRef();
-  const { nodes, materials } = useGLTF('/assets/earth.gltf');
+  const { nodes, materials } = useGLTF(assetUrl('assets/earth.gltf'));
   useFrame((_, delta) => { if (spin.current) spin.current.rotation.y += delta * 0.09; });
   return <group ref={spin} rotation={[-Math.PI / 2, 0, Math.PI]} dispose={null}>
     <mesh geometry={nodes['URF-Height_Lampd_Ice_0'].geometry} material={materials.Lampd_Ice}/>

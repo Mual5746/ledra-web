@@ -2,11 +2,12 @@ import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { ContactShadows, Environment, Html, Lightformer, RoundedBox, useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
+import { assetUrl } from './paths.js';
 
-const MODEL_URL = '/models/old-computer-light.glb';
+const MODEL_URL = assetUrl('models/old-computer-light.glb');
 const VIDEO_SOURCES = [
-  { src: '/assets/ledra-intro.webm', type: 'video/webm' },
-  { src: '/assets/ledra-intro.mp4', type: 'video/mp4' },
+  { src: assetUrl('assets/ledra-intro.webm'), type: 'video/webm' },
+  { src: assetUrl('assets/ledra-intro.mp4'), type: 'video/mp4' },
 ];
 const VIDEO_ASPECT = 600 / 560;
 
