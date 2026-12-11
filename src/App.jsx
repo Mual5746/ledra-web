@@ -7,8 +7,14 @@ import { assetUrl, contactUrl } from './paths.js';
 const ContactPage = lazy(() => import('./ContactPage.jsx'));
 const AboutMark = lazy(() => import('./AboutMark.jsx'));
 // Start fetching the prism scene as the portfolio loads, before the intro needs it.
-const prismSceneModule = import('./PrismScene.jsx');
-const PrismScene = lazy(() => prismSceneModule);
+// Phones (and devices without WebGL) get a light CSS intro; only desktops load the 3D one.
+const LITE_INTRO = typeof window !== 'undefined' && (window.matchMedia('(max-width: 760px)').matches || (() => {
+  try { const c = document.createElement('canvas'); return !(c.getContext('webgl2') || c.getContext('webgl')); } catch { return true; }
+})());
+const prismSceneModule = LITE_INTRO ? null : import('./PrismScene.jsx');
+const PrismScene = lazy(() => prismSceneModule || import('./PrismScene.jsx'));
+// The intro plays once per visit (not again when coming back from the contact page).
+let introSeen = false;
 // The 3D desk loads in parallel with the intro so it is ready when the hero appears.
 const deskSceneModule = import('./DeskScene.jsx');
 const DeskScene = lazy(() => deskSceneModule);
@@ -30,9 +36,35 @@ function useReveal() {
   }, []);
 }
 
+/* Light intro for phones: the same idea as the 3D one (a beam from the top-left corner that
+   lights the words left → right), in plain CSS so it shows instantly. */
+function LiteIntro({ onDone }) {
+  const root = useRef(null);
+  const title = useRef(null);
+  useEffect(() => {
+    const el = root.current, t = title.current;
+    if (el && t) {
+      const r = t.getBoundingClientRect();
+      const y = r.top + r.height / 2;
+      el.style.setProperty('--a0', `${Math.atan2(y, r.left - 10) * 180 / Math.PI}deg`);
+      el.style.setProperty('--a1', `${Math.atan2(y, r.right + 30) * 180 / Math.PI}deg`);
+      el.classList.add('run');
+    }
+    const timer = window.setTimeout(onDone, 3200);
+    return () => window.clearTimeout(timer);
+  }, [onDone]);
+  return <div className="intro-lite" ref={root}>
+    <span className="intro-lite-beam" aria-hidden="true"/>
+    <div className="intro-lite-words">
+      <div className="intro-lite-title" ref={title}>ledra</div>
+      <div className="intro-lite-sub">Innovativa IT-lösningar</div>
+    </div>
+  </div>;
+}
+
 function Intro() {
-  const [done, setDone] = useState(false);
-  const [mounted, setMounted] = useState(true);
+  const [done, setDone] = useState(introSeen);
+  const [mounted, setMounted] = useState(!introSeen);
   const [ready, setReady] = useState(false);
   const [sweep, setSweep] = useState(0);
   useEffect(() => {
@@ -52,15 +84,19 @@ function Intro() {
     const timer = window.setTimeout(() => setDone(true), 1000);
     return () => window.clearTimeout(timer);
   }, [ready, sweep]);
+  const finish = React.useCallback(() => setDone(true), []);
   useEffect(() => {
     if (!done) return undefined;
+    introSeen = true;
     const timer = window.setTimeout(() => setMounted(false), 900);
     return () => window.clearTimeout(timer);
   }, [done]);
   if (!mounted) return null;
   return <div className={`intro${done ? ' intro-done' : ''}`}>
     <div className="intro-grid" />
-    <Suspense fallback={null}><PrismScene onReady={() => setReady(true)} onProgress={setSweep}/></Suspense>
+    {LITE_INTRO
+      ? <LiteIntro onDone={finish}/>
+      : <Suspense fallback={null}><PrismScene onReady={() => setReady(true)} onProgress={setSweep}/></Suspense>}
     <div className="intro-note">LEDRA&nbsp; · &nbsp;STAY ONE STEP AHEAD</div>
     <div className="intro-progress"><i style={{ transform: `scaleX(${sweep})` }}/></div>
   </div>;
@@ -212,10 +248,36 @@ function ScrollWords({ text, className = '', as: Tag = 'p' }) {
 
 const ABOUT_TEXT = 'Teknik ska inte bromsa er. Den ska ge er ett försprång. Ledra startades i Uppsala för att hjälpa företag att modernisera det som håller dem tillbaka och använda AI där det faktiskt gör skillnad. Vi kombinerar erfarenhet från bank, myndighet, sjukvård och telekom med ny teknik, och vi stannar tills det fungerar i drift.';
 
+const isContactRoute = () => window.location.hash === '#/contact';
+
+/* Router: GitHub Pages serves one file, so the contact page lives at #/contact.
+   Clicking a link only changes the hash, so we listen for hashchange and re-render. */
 function App() {
+  const [contact, setContact] = useState(isContactRoute);
+  useEffect(() => {
+    const onHash = () => {
+      const next = isContactRoute();
+      setContact(next);
+      if (next) window.scrollTo(0, 0);
+      else {
+        // back on the home page: jump to the section in the hash (e.g. #contact), once it exists
+        const id = window.location.hash.slice(1);
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          const target = id && document.getElementById(id);
+          if (target) target.scrollIntoView(); else if (!id) window.scrollTo(0, 0);
+        }));
+      }
+    };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+  if (contact) return <Suspense fallback={<div className="route-loading">LADDAR KONTAKTSIDAN…</div>}><ContactPage/></Suspense>;
+  return <Home/>;
+}
+
+function Home() {
   useReveal();
   useScrollFx();
-  if (window.location.hash === '#/contact') return <Suspense fallback={<div className="route-loading">LADDAR KONTAKTSIDAN…</div>}><ContactPage/></Suspense>;
   return <>
     <Intro/><Nav/>
     <main id="top">

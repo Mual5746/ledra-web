@@ -111,6 +111,13 @@ Namnet kommer av *leda*: både att vägleda kunden och att själv ligga först.
 - **Case-korten:** större (max 290 px), mer luft emellan och ingen lutning; gungrörelsen är kvar.
 - Menyns logga får en tunn ljus kant över mörka/blå bakgrunder.
 
+### Uppdatering 2026-12-11 (v6): publicerad + mobilfixar
+- **Publicerad** på GitHub Pages: https://mual5746.github.io/ledra-web/ (repo `mual5746/ledra-web`). `vite.config.js` har `base: '/ledra-web/'`. Använd **alltid** `assetUrl('assets/…')` från `src/paths.js` för filer i `public/`, aldrig `'/assets/…'`. Arbetsflödet `.github/workflows/deploy.yml` bygger och publicerar vid varje push till `main`.
+- **Routing:** kontaktsidan ligger på `#/contact`. `App` lyssnar på `hashchange` och växlar mellan `Home` och `ContactPage` utan omladdning. "Tillbaka" (`#contact`) scrollar till kontaktsektionen. Introt visas bara en gång per besök.
+- **Mobilintro:** under 760 px bredd (eller utan WebGL) visas `LiteIntro`, en CSS-version av samma idé (stråle från övre vänstra hörnet som tänder "ledra / Innovativa IT-lösningar"). 3D-introt laddas inte alls på mobil, vilket sparar flera MB.
+- **Media på mobil:** på stående skärmar visas hela filmen anpassad efter bredden (ingen beskärning) och zoomas ut till "ledra".
+- **Om Ledra på mobil:** en kolumn (symbol överst, text under). Regeln `.about-layout` för dator får inte gälla under 860 px.
+
 ## 4. Status: så fungerar sajten i dag
 
 | # | Sektion | Status | Hur den fungerar |

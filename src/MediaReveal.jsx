@@ -78,8 +78,15 @@ export default function MediaReveal({ sources, poster, label, onOpen }) {
 
       // Logo scale at the end, and a start scale large enough that the clear area
       // around the focal point covers the whole screen.
-      const endScale = Math.min((w * .86) / LOGO_WIDTH, (h * .46) / LOGO_HEIGHT);
-      const startScale = (Math.hypot(w, h) / 2) * 1.12 / CLEAR_RADIUS;
+      // On portrait screens (phones) the whole film is shown, fitted to the width, instead of
+      // being cropped to fill the tall screen.
+      const portrait = w / h < 1;
+      const vw = vid.videoWidth || posterImg.naturalWidth || 16;
+      const vh = vid.videoHeight || posterImg.naturalHeight || 9;
+      const filmW = portrait ? w : Math.max(w, h * vw / vh);
+      const filmH = portrait ? w * vh / vw : Math.max(h, w * vh / vw);
+      const endScale = Math.min((Math.min(w, filmW) * .86) / LOGO_WIDTH, (Math.min(h, filmH) * .46) / LOGO_HEIGHT);
+      const startScale = (Math.hypot(Math.min(w, filmW), Math.min(h, filmH)) / 2) * 1.12 / CLEAR_RADIUS;
       const scale = Math.exp(Math.log(startScale) + (Math.log(endScale) - Math.log(startScale)) * e);
       const qx = FOCAL.x + (CENTER.x - FOCAL.x) * e;
       const qy = FOCAL.y + (CENTER.y - FOCAL.y) * e;
@@ -94,8 +101,8 @@ export default function MediaReveal({ sources, poster, label, onOpen }) {
       if (src) {
         const sw = ready ? vid.videoWidth : posterImg.naturalWidth;
         const sh = ready ? vid.videoHeight : posterImg.naturalHeight;
-        const cover = Math.max(cv.width / sw, cv.height / sh) * (1 + (1 - e) * .04);
-        const dw = sw * cover, dh = sh * cover;
+        const fit = (portrait ? cv.width / sw : Math.max(cv.width / sw, cv.height / sh)) * (1 + (1 - e) * .04);
+        const dw = sw * fit, dh = sh * fit;
         ctx.drawImage(src, (cv.width - dw) / 2, (cv.height - dh) / 2, dw, dh);
       } else {
         ctx.fillStyle = '#1b1d3a';
