@@ -1,0 +1,22 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Local / editor / OS files
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+.vscode/
+.idea/
+
+# Files from Claude sessions that are not part of the site
+Claude outputs/
+src/App-1.jsx
+src/style-1.css
+PLAN-1.md
+
+# Large GIFs that the site no longer uses (MP4/WebM versions are used instead, ~30 MB)
+public/assets/hero.gif
+public/assets/hero1.gif
