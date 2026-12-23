@@ -11,7 +11,9 @@ import { useEffect } from 'react';
  *  [data-scroll-progress] --progress: 0 → 1 while the element passes through the screen.
  *  [data-scatter]         --e: 0 → 1 (eased) while the pinned track scrolls; the project cards
  *                         fly from a pile in the middle out to their scattered spots.
- *  [data-nav]             the fixed menu samples the section behind it and takes on its colour
+ *  [data-solution]       pinned track: the Ledra film splits into the four problem cards
+ *                         (calls el.__solution(p), p: 0 → 1 while the stage is pinned).
+ *  [data-nav]            the fixed menu samples the section behind it and takes on its colour
  *                         (--nav-rgb) plus a light/dark text theme; .is-scrolled after 24 px.
  */
 const clamp01 = v => Math.min(1, Math.max(0, v));
@@ -49,6 +51,16 @@ export function useScrollFx() {
         const travel = el.offsetHeight - vh;
         const p = still || travel <= 0 ? 1 : clamp01(-rect.top / travel);
         el.style.setProperty('--e', easeInOut(clamp01((p - .04) / .62)).toFixed(4));
+      });
+
+      // Ledra film → four problem cards: the track pins its first child (sticky) and
+      // p goes 0 → 1 over the extra scroll; the component draws the morph (__solution).
+      document.querySelectorAll('[data-solution]').forEach(el => {
+        const sticky = el.firstElementChild;
+        const top = parseFloat(getComputedStyle(sticky).top) || 0;
+        const travel = el.offsetHeight - sticky.offsetHeight;
+        const p = still || travel <= 0 ? 1 : clamp01((top - el.getBoundingClientRect().top) / travel);
+        if (el.__p !== p || el.__w !== window.innerWidth) { el.__p = p; el.__w = window.innerWidth; el.__solution?.(p); }
       });
 
       const nav = document.querySelector('[data-nav]');

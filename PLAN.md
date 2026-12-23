@@ -13,7 +13,7 @@ Senast uppdaterad: 2026-12-10 · Ägare: Max Ali · Mål: färdig företagssajt 
 2. **Ändra inte det som fungerar** utan anledning: introt, 3D-skrivbordet och media-sektionen (se avsnitt 4) är testade.
 3. **En sektion i taget.** Gör en uppgift ur roadmapen (avsnitt 6), testa på dator **och** mobil (375 px), och bocka sedan av i det här dokumentet.
 4. **Följ varumärket** i avsnitt 2: färger som CSS-variabler, aldrig nya hårdkodade färger.
-5. **Rörelse:** varje animation måste ha ett slutläge för `prefers-reduced-motion: reduce`. Animera bara `transform` och `opacity`. Högst två sektioner på sidan får "nålas fast" (pin/sticky-scroll); i dag är det **media-sektionen**.
+5. **Rörelse:** varje animation måste ha ett slutläge för `prefers-reduced-motion: reduce`. Animera bara `transform` och `opacity`. Fastnålade sektioner (pin/sticky-scroll) i dag: **media-sektionen**, **introfilmen → fyra kort** och **Case & projekt**.
 6. **Tillgänglighet:** textkontrast minst 4.5:1, riktiga `<button>`/`<a>`, synligt fokus, `aria-label` på knappar som bara har en ikon.
 7. **Inga påhittade siffror, kunder eller omdömen.** Siffror och referenser som inte är bekräftade av Max markeras `[BEKRÄFTA]` i texten.
 8. **Personligt kontra företag:** den här sajten är **Ledras företagssajt**. Max personliga portfolio är en separat sajt. Allt "jag", "Max Ali – Software Engineer" och liknande ska bort härifrån, eller kortas till en liten grundarruta.
@@ -79,6 +79,7 @@ Namnet kommer av *leda*: både att vägleda kunden och att själv ligga först.
 | `public/assets/ledra-intro.*` | Varumärkesfilm (6,6 s) på datorskärmen och i hero-modalen. |
 | `public/assets/hero1.*` | Film på Max i Uppsala (600 × 338 px) i media-sektionen. |
 | `public/assets/song.mp3` | Ljud i videomodalerna. |
+| `public/assets/ledra-solution.mp4` + `-poster.jpg` | Ledras introduktionsfilm (25 s, 1280×720, med eget ljud, ca 1,6 MB) i sektionen "Det här löser vi". Webbversion av originalet `LedraSolution.mp4` (13,8 MB, används inte av sajten). |
 
 **Viktiga fallgropar:**
 - **`StrictMode` kör effekter två gånger i dev.** Skapa video- och three-objekt med `useState(() => …)`, inte i `useMemo` med sidoeffekter, och städa inte destruktivt (det gav svart skärm tidigare).
@@ -127,6 +128,7 @@ Namnet kommer av *leda*: både att vägleda kunden och att själv ligga först.
 | 3 | **Rullband 1** | ✅ Klar | Rullbandet tar `items` och visar Ledras tjänster. Pausar vid hover/fokus och blir stilla med reducerad rörelse. |
 | 4 | **Ledra i praktiken** (`#media`, `src/MediaReveal.jsx`) | ✅ Apple-effekt klar | Fastnålad sektion (300vh, mobil 240vh). Filmen börjar i **helskärm** och zoomar ut genom Vägvisar-symbolen tills den bara syns genom symbolen + "ledra" (som Apples M4-sida). Allt ritas i en `<canvas>` med loggans vektorkonturer (`src/ledraLogo.js`), så kanterna är skarpa vid all zoom. Ingen ram. Knappen "Se filmen med ljud" och klick på bilden öppnar `VideoModal`. Reducerad rörelse ger slutläget direkt. **Byt film** genom att ändra `MEDIA_FILM` i `App.jsx` (MP4/WebM, minst 1920×1080 rekommenderas). |
 | 4b | **Det här löser vi** (`#problem`, `Problems` i `App.jsx`) | ✅ Egen sektion | De fyra punkterna som stora kort (2×2, mobil 1 kolumn): indigo ikon, lime nummer, titel 24–34 px, text 16–18 px och länk till tjänsten. Glider in med fördröjning per kort. |
+| 4c | **Introfilm → fyra kort** (`#problem`, `Problems` i `App.jsx`, `[data-solution]` i `scrollFx.js`) | 🟡 Ny, att testa | På dator täcker filmen först alla fyra korten som ett stort kort (utan ljud, loop). Filmkortet nålas fast en kort sträcka (`.solution-track`, 140vh extra scroll): först spelar filmen ensam (ca 30 % av sträckan), sedan delas den i fyra rutor som glider ut till korten (`clip-path: path()`), filmen tonas bort och korten tonas fram. Den extra sträckan är `.solution-spacer` (140vh): en `position: sticky` fastnar bara inom förälderns innehåll, så använd inte padding för sträckan. Klick öppnar `VideoModal` med filmens eget ljud (`sound: true`). Mobil (≤ 760 px) och reducerad rörelse: filmen ligger som ett vanligt kort ovanför korten. |
 | 5 | **Case & projekt** (`#projects`) | 🟡 Tydligare platshållare | Sektionen är omdöpt och klargör att innehållet är projekt/prototyper, inte kundresultat. Verifierade case-material och interaktiv layout återstår. |
 | 6 | **Rullband 2** | ✅ Klar | Visar Ledras löften och värderingar via `items`-prop. Ej bekräftade svarstider har utelämnats. |
 | 7 | **Om Ledra** (`#about`) | ✅ Grundtext klar | Företagsbeskrivning på svenska; Max finns kvar i en mindre grundarruta. Scrollstyrd ordtext och 3D-symbol återstår. |

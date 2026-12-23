@@ -1,11 +1,78 @@
 import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowDown, ArrowUpRight, Menu, X, Sparkles, Volume2, VolumeX, Server, Users, ShieldCheck, Cloud, Code2, FileText } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, ArrowLeft, Menu, X, Sparkles, Volume2, VolumeX, Server, Users, ShieldCheck, Cloud, Code2, FileText, CalendarDays, Briefcase, ExternalLink, Linkedin } from 'lucide-react';
 import MediaReveal from './MediaReveal.jsx';
 import { useScrollFx } from './scrollFx.js';
-import { assetUrl, contactUrl } from './paths.js';
+import { BASE_URL, assetUrl, contactUrl } from './paths.js';
 const ContactPage = lazy(() => import('./ContactPage.jsx'));
 const AboutMark = lazy(() => import('./AboutMark.jsx'));
+
+// Add new IT-kollen stories here. The archive, homepage feature and article routes
+// are generated from this list, so the layout never needs to change.
+/* const legacyItKollenArticles = [
+  {
+    slug: 'trism-svensk-it-sakerhet',
+    date: '2026-12-18',
+    category: 'Svensk IT · Företag',
+    title: 'Trism bygger nästa lager av svensk cybersäkerhet',
+    summary: 'Ett svenskt säkerhetsföretag kombinerar rådgivning, teknik och operativ erfarenhet för att göra digital motståndskraft mer konkret.',
+    image: assetUrl('assets/news/trism.png'),
+    company: 'Trism',
+    lead: 'Säkerhetsläget förändras snabbt. För svenska organisationer handlar cybersäkerhet därför inte längre bara om verktyg, utan om förmågan att upptäcka, förstå och agera när något händer.',
+    history: 'Trism har vuxit fram med fokus på cybersäkerhet och digital risk. Med svensk förankring och ett nära arbetssätt hjälper bolaget organisationer att omsätta säkerhetsstrategi till praktisk förmåga.',
+    products: 'Erbjudandet spänner över säkerhetsrådgivning, tekniska säkerhetstjänster och stöd vid incidenter. Gemensamt är ambitionen att göra komplexa risker begripliga och möjliga att prioritera.',
+    technology: 'I praktiken kombineras säkerhetsanalys, övervakning, identitet och åtkomst med strukturer för incidenthantering. Tekniken blir mest värdefull när den kopplas till tydliga processer och tränade team.',
+    jobs: 'För den som vill arbeta med cybersäkerhet är roller inom penetrationstestning, SOC, GRC och säkerhetsarkitektur särskilt intressanta. Följ företagets karriärsida för aktuella tjänster.',
+    sources: [
+      { label: 'Trism', href: 'https://trism.se/' },
+      { label: 'IT-kollen på LinkedIn', href: 'https://www.linkedin.com/groups/40610781/' },
+    ],
+  },
+]; */
+export const itKollenArticles = [
+  {
+    slug: 'readspeaker-uppsala',
+    date: '2026-12-21',
+    category: 'IT-kollen · Uppsala',
+    title: 'ReadSpeaker gör webben mer tillgänglig',
+    summary: 'Ett Uppsalabolag bakom en liten knapp som kan göra stor skillnad när text är svår att ta till sig.',
+    image: assetUrl('assets/it-kollen/readspeaker.png'),
+    company: 'ReadSpeaker',
+    lead: 'När IMY:s siffror visar fler anmälningar efter dataintrång och Google ger skolor mer kontroll över AI i sök, blir årets första IT-kollen-inlägg en påminnelse om två saker: digital trygghet och digital tillgänglighet.',
+    history: 'ReadSpeaker är ett Uppsalabolag med adress på Västra Ågatan. Företagets lösningar används för att ge webbsidor och digitalt innehåll en uppläsningsfunktion, bland annat genom knappen ”Lyssna” på Uppsala universitets webb.',
+    products: 'Kärnan är text-till-tal som kan bäddas in på webbplatser och i digitala tjänster. För besökaren kan det vara ett klick för att få texten uppläst, vilket sänker tröskeln till information för fler.',
+    technology: 'Tekniken omvandlar skriven text till tal direkt i den digitala miljön. Det gör att innehåll kan upplevas med både ögon och öron och blir särskilt värdefullt för personer med lässvårigheter, koncentrationssvårigheter eller ett annat sätt att ta in information.',
+    jobs: 'För aktuella jobb och roller hänvisar vi till företagets egen webbplats. IT-kollen fortsätter gärna att följa Uppsalabolag som kombinerar teknik med konkret samhällsnytta.',
+    sources: [
+      { label: 'ReadSpeaker', href: 'https://lnkd.in/dFXRPgwJ' },
+      { label: 'Uppsala universitet', href: 'https://lnkd.in/duDafGMt' },
+      { label: 'Källa 1', href: 'https://lnkd.in/d38jtkTc' },
+      { label: 'Källa 2', href: 'https://lnkd.in/dhVdcx7X' },
+      { label: 'Källa 3', href: 'https://lnkd.in/dMeqqVRR' },
+      { label: 'IT-kollen på LinkedIn', href: 'https://www.linkedin.com/groups/40610781/' },
+    ],
+  },
+  {
+    slug: 'sivers-semiconductors-mediaflow',
+    date: '2026-12-23',
+    category: 'IT-kollen · Företag & jobb',
+    title: 'AI behöver ljus – och Mediaflow samlar allt på ett ställe',
+    summary: 'Sivers Semiconductors får en order på lasrar till AI-datacenter och dagens Uppsalabolag Mediaflow löser vardagens mediekaos.',
+    image: assetUrl('assets/it-kollen/mediaflow.png'),
+    company: 'Mediaflow',
+    lead: 'AI behöver mer än smarta algoritmer – det behöver ljus också. Samtidigt fortsätter svenska teknikföretag att lösa mer vardagsnära problem, som att hitta rätt bild eller video bland hundratals mappar.',
+    history: 'Sivers Semiconductors har sitt ursprung i Kista och utvecklar halvledarteknik för bland annat optisk kommunikation. Mediaflow är ett Uppsalabolag som har byggt en plattform för att samla bilder, video och varumärkesmaterial.',
+    products: 'Sivers Semiconductors meddelade den 22 december en initial order på 5,8 miljoner USD för lasrar till optiska moduler för AI-datacenter. Mediaflows plattform används av över 1 000 organisationer, däribland kommuner och myndigheter.',
+    technology: 'Lasrar i optiska moduler hjälper data att färdas snabbare mellan servrar – en central del när AI-datacenter behöver hantera allt större datamängder. Mediaflow samlar i stället den digitala tillgången i en sökbar plattform för bilder, video och annat material.',
+    jobs: 'På Mediaflows karriärsida listas fyra tjänster. Två av rollerna finns i Uppsala och är inom försäljning. Just nu listas inga utvecklarroller i Uppsala.',
+    sources: [
+      { label: 'Källa 1', href: 'https://lnkd.in/dv-zuc3a' },
+      { label: 'Källa 2', href: 'https://lnkd.in/dZ4MxHt9' },
+      { label: 'Källa 3', href: 'https://lnkd.in/dXwf_m4U' },
+      { label: 'IT-kollen på LinkedIn', href: 'https://www.linkedin.com/groups/40610781/' },
+    ],
+  },
+];
 // Start fetching the prism scene as the portfolio loads, before the intro needs it.
 // Phones (and devices without WebGL) get a light CSS intro; only desktops load the 3D one.
 const LITE_INTRO = typeof window !== 'undefined' && (window.matchMedia('(max-width: 760px)').matches || (() => {
@@ -104,7 +171,7 @@ function Intro() {
 
 function Nav() {
   const [open, setOpen] = useState(false);
-  const links = [['Tjänster', '#tjanster'], ['Case', '#projects'], ['Om Ledra', '#about'], ['Insikter', '#insikter']];
+  const links = [['Tjänster', '#tjanster'], ['Case', '#projects'], ['Om Ledra', '#about'], ['IT-kollen', '#/it-kollen'], ['Insikter', '#insikter']];
   return <header className="nav nav-fixed" data-nav><a className="brand" href="#top" aria-label="Ledra startsida"><LedraMark/><span>ledra</span></a>
     <nav className={open ? 'nav-links open' : 'nav-links'}>{links.map(([name, href]) => <a onClick={() => setOpen(false)} href={href} key={name}>{name}</a>)}<a className="nav-contact" onClick={() => setOpen(false)} href={contactUrl}>Kontakt <ArrowUpRight size={15}/></a></nav>
     <button className="menu-button" onClick={() => setOpen(!open)} aria-label={open ? 'Stäng meny' : 'Öppna meny'}>{open ? <X/> : <Menu/>}</button>
@@ -123,7 +190,10 @@ const LEDRA_FILM = { sources: [[assetUrl('assets/ledra-intro.webm'), 'video/webm
 function VideoModal({ onClose, film = LEDRA_FILM }) {
   const closeButton = useRef(null);
   const audio = useRef(null);
+  const videoRef = useRef(null);
   const [muted, setMuted] = useState(false);
+  // a film with its own sound track plays that; the others get song.mp3 on top
+  const soundOf = () => (film.sound ? videoRef.current : audio.current);
   useEffect(() => {
     const onKeyDown = event => { if (event.key === 'Escape') onClose(); };
     window.addEventListener('keydown', onKeyDown);
@@ -135,7 +205,11 @@ function VideoModal({ onClose, film = LEDRA_FILM }) {
     document.body.style.paddingRight = `${scrollbar}px`;
     closeButton.current?.focus();
     // opening came from a click, so the browser allows sound; fall back to muted if not
-    audio.current?.play().catch(() => setMuted(true));
+    const sound = soundOf();
+    if (sound) {
+      sound.muted = false;
+      sound.play().catch(() => { sound.muted = true; sound.play().catch(() => {}); setMuted(true); });
+    }
     return () => {
       window.removeEventListener('keydown', onKeyDown);
       html.style.overflow = prev.overflow;
@@ -143,18 +217,22 @@ function VideoModal({ onClose, film = LEDRA_FILM }) {
     };
   }, [onClose]);
   const toggleSound = () => {
-    const el = audio.current;
+    const el = soundOf();
     if (!el) return;
     if (muted) { el.muted = false; el.play().catch(() => {}); setMuted(false); }
     else { el.muted = true; setMuted(true); }
   };
   return <div className="video-modal" role="dialog" aria-modal="true" aria-label="Förstorad animation" onClick={onClose}>
     <button ref={closeButton} className="video-modal-close" onClick={onClose} aria-label="Stäng animationen"><X size={24}/></button>
-    <div className="video-modal-frame" style={{ aspectRatio: film.aspect, width: film.aspect === '600 / 338' ? 'min(1180px,100%)' : undefined }} onClick={event => event.stopPropagation()}>
-      <video autoPlay muted loop playsInline poster={film.poster} aria-label={film.label}>
-        {film.sources.map(([src, type]) => <source key={src} src={src} type={type}/>)}
-      </video>
-      <audio ref={audio} src={assetUrl('assets/song.mp3')} loop preload="auto"/>
+    <div className="video-modal-frame" style={{ aspectRatio: film.aspect, width: film.aspect === '600 / 338' || film.aspect === '16 / 9' ? 'min(1180px,100%)' : undefined }} onClick={event => event.stopPropagation()}>
+      {film.sound
+        ? <video ref={videoRef} loop playsInline poster={film.poster} aria-label={film.label}>
+            {film.sources.map(([src, type]) => <source key={src} src={src} type={type}/>)}
+          </video>
+        : <video autoPlay muted loop playsInline poster={film.poster} aria-label={film.label}>
+            {film.sources.map(([src, type]) => <source key={src} src={src} type={type}/>)}
+          </video>}
+      {!film.sound && <audio ref={audio} src={assetUrl('assets/song.mp3')} loop preload="auto"/>}
       <button className="video-modal-sound" onClick={toggleSound} aria-label={muted ? 'Slå på ljud' : 'Stäng av ljud'} aria-pressed={!muted}>
         {muted ? <VolumeX size={22}/> : <Volume2 size={22}/>}
       </button>
@@ -197,22 +275,107 @@ function Media() {
   </>;
 }
 
-/* The four problems Ledra solves – own section right after the film. */
+const SOLUTION_FILM = { sources: [[assetUrl('assets/ledra-solution.mp4'), 'video/mp4']], poster: assetUrl('assets/ledra-solution-poster.jpg'), label: 'Ledras introduktionsfilm: så löser vi det', aspect: '16 / 9', sound: true };
+
+// a rounded rectangle as an SVG path, for clip-path: path(...)
+const roundRectPath = (x, y, w, h, r) => {
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  return `M${x + r},${y}H${x + w - r}A${r},${r} 0 0 1 ${x + w},${y + r}V${y + h - r}A${r},${r} 0 0 1 ${x + w - r},${y + h}H${x + r}A${r},${r} 0 0 1 ${x},${y + h - r}V${y + r}A${r},${r} 0 0 1 ${x + r},${y}Z`;
+};
+const lerpNum = (a, b, k) => a + (b - a) * k;
+const clampUnit = v => Math.min(1, Math.max(0, v));
+const easeOut3 = x => 1 - Math.pow(1 - x, 3);
+
+/* The four problems Ledra solves – own section right after the film.
+   On desktop the Ledra film first covers all four cards as one big card (muted, looping).
+   While you scroll (no pinning: --solution comes from scrollFx.js), the film splits into four
+   tiles that slide apart onto the cards and fades away, and the cards appear. Click = big with sound.
+   Phones and reduced motion: the film is a normal card above the four cards. */
 function Problems() {
+  const stage = useRef(null);
+  const filmButton = useRef(null);
+  const video = useRef(null);
+  const [open, setOpen] = useState(false);
+  const close = React.useCallback(() => setOpen(false), []);
+  const [reduced] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [fx] = useState(() => typeof window !== 'undefined' && !reduced && !window.matchMedia('(max-width: 760px)').matches);
+
+  // muted autoplay only while the film can be seen
+  useEffect(() => {
+    const v = video.current;
+    if (!v || reduced) return;
+    v.muted = true;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !v.__hidden) v.play().catch(() => {}); else v.pause();
+    }, { threshold: .15 });
+    observer.observe(v);
+    return () => observer.disconnect();
+  }, [reduced]);
+
+  // the morph from one film card into four problem cards, driven by scroll progress p (0 → 1)
+  useEffect(() => {
+    const el = stage.current, button = filmButton.current, v = video.current;
+    if (!fx || !el || !button) return;
+    const cards = [...el.querySelectorAll('.problem-card')];
+    const track = el.closest('[data-solution]');
+    if (!track) return;
+    track.__solution = raw => {
+      // the stage is pinned while raw goes 0 → 1: the film plays alone first, then splits
+      const p = clampUnit((raw - .3) / .62);
+      const box = el.getBoundingClientRect();
+      const rects = cards.map(card => { const b = card.getBoundingClientRect(); return [b.left - box.left, b.top - box.top, b.width, b.height]; });
+      const midX = (rects[0][0] + rects[0][2] + rects[1][0]) / 2;
+      const midY = (rects[0][1] + rects[0][3] + rects[2][1]) / 2;
+      const split = easeOut3(clampUnit(p / .5));
+      const path = rects.map(([x, y, w, h], i) => {
+        const col = i % 2, row = i > 1 ? 1 : 0;
+        const sx = col ? midX : 0, sy = row ? midY : 0;
+        const sw = (col ? box.width : midX) - sx, sh = (row ? box.height : midY) - sy;
+        return roundRectPath(lerpNum(sx, x, split), lerpNum(sy, y, split), lerpNum(sw, w, split), lerpNum(sh, h, split), lerpNum(4, 20, split));
+      }).join('');
+      button.style.clipPath = `path('${path}')`;
+      const fade = easeOut3(clampUnit((p - .5) / .35));
+      button.style.opacity = (1 - fade).toFixed(3);
+      const done = fade > .6;
+      button.classList.toggle('is-done', done);
+      button.tabIndex = done ? -1 : 0;
+      cards.forEach((card, i) => { card.style.opacity = easeOut3(clampUnit((p - .45 - i * .05) / .35)).toFixed(3); });
+      if (v) {
+        const hide = fade >= 1;
+        if (hide !== Boolean(v.__hidden)) { v.__hidden = hide; if (hide) v.pause(); else v.play().catch(() => {}); }
+      }
+    };
+    return () => { delete track.__solution; };
+  }, [fx]);
+
+  const film = <button ref={filmButton} type="button" className={fx ? 'solution-film' : 'solution-film is-static'} onClick={() => setOpen(true)} aria-label="Spela Ledras introduktionsfilm med ljud">
+    <video ref={video} muted loop playsInline preload="metadata" poster={SOLUTION_FILM.poster} aria-hidden="true">
+      {SOLUTION_FILM.sources.map(([src, type]) => <source key={src} src={src} type={type}/>)}
+    </video>
+    <span className="solution-hint"><i><Volume2 size={16}/></i>Se filmen med ljud</span>
+  </button>;
+
   return <section id="problem" className="problems section-pad" aria-labelledby="problems-title">
     <div className="problems-head reveal">
       <div className="eyebrow"><i/> DET HÄR LÖSER VI</div>
       <h2 id="problems-title">Det som bromsar er<span className="accent">,</span><br/>löser vi.</h2>
       <p>Fyra vanliga hinder hos företag och organisationer, och hur Ledra hjälper er förbi dem.</p>
     </div>
-    <ol className="problem-grid">
-      {problems.map((item, index) => <li key={item.title} className="problem-card reveal" style={{ '--delay': `${index * 90}ms` }}>
-        <div className="problem-card-top"><span className="problem-icon"><item.icon size={26}/></span><span className="problem-number">0{index + 1}</span></div>
-        <h3>{item.title}</h3>
-        <p>{item.text}</p>
-        <a href={item.href}>Så löser vi det <ArrowUpRight size={16}/></a>
-      </li>)}
-    </ol>
+    <div className={fx ? 'solution-track is-fx' : 'solution-track'} data-solution={fx ? '' : undefined}><div className="solution-sticky">
+    <div ref={stage} className={fx ? 'solution-stage is-fx' : 'solution-stage'}>
+      {!fx && film}
+      <ol className="problem-grid">
+        {problems.map((item, index) => <li key={item.title} className={fx ? 'problem-card' : 'problem-card reveal'} style={{ '--delay': `${index * 90}ms` }}>
+          <div className="problem-card-top"><span className="problem-icon"><item.icon size={26}/></span><span className="problem-number">0{index + 1}</span></div>
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+          <a href={item.href}>Så löser vi det <ArrowUpRight size={16}/></a>
+        </li>)}
+      </ol>
+      {fx && film}
+    </div>
+    </div>{fx && <div className="solution-spacer" aria-hidden="true"/>}</div>
+    {open && createPortal(<VideoModal onClose={close} film={SOLUTION_FILM}/>, document.body)}
   </section>;
 }
 
@@ -249,15 +412,71 @@ function ScrollWords({ text, className = '', as: Tag = 'p' }) {
 const ABOUT_TEXT = 'Teknik ska inte bromsa er. Den ska ge er ett försprång. Ledra startades i Uppsala för att hjälpa företag att modernisera det som håller dem tillbaka och använda AI där det faktiskt gör skillnad. Vi kombinerar erfarenhet från bank, myndighet, sjukvård och telekom med ny teknik, och vi stannar tills det fungerar i drift.';
 
 const isContactRoute = () => window.location.hash === '#/contact';
+const itKollenRoute = () => {
+  const hashRoute = window.location.hash.replace(/^#\/?/, '');
+  const pathRoute = window.location.pathname.replace(/^\/+|\/+$/g, '');
+  return hashRoute.startsWith('it-kollen') ? hashRoute : pathRoute.startsWith('it-kollen') ? pathRoute : '';
+};
+
+function ItKollenMark({ compact = false }) {
+  return <span className={compact ? 'itk-mark compact' : 'itk-mark'} aria-hidden="true"><span>IT</span><i/></span>;
+}
+
+function ItKollenPage({ articleSlug = '' }) {
+  const article = itKollenArticles.find(item => item.slug === articleSlug);
+  const sortedArticles = [...itKollenArticles].sort((a, b) => b.date.localeCompare(a.date));
+  const latest = sortedArticles[0];
+  const articleHref = slug => `#/it-kollen/${slug}`;
+
+  return <main className="itk-page">
+    <header className="itk-nav">
+      <a className="itk-brand" href={BASE_URL}><ItKollenMark/><span>IT-kollen</span></a>
+      <nav><a href={`${BASE_URL}#top`}>Ledra</a><a href="https://www.linkedin.com/groups/40610781/" target="_blank" rel="noreferrer">LinkedIn <ExternalLink size={14}/></a></nav>
+    </header>
+    {article ? <article className="itk-article">
+      <a className="itk-back" href="#/it-kollen"><ArrowLeft size={16}/> Alla inlägg</a>
+      <div className="itk-article-meta"><span>{article.category}</span><span><CalendarDays size={15}/> {new Date(`${article.date}T12:00:00`).toLocaleDateString('sv-SE', { day: 'numeric', month: 'long', year: 'numeric' })}</span></div>
+      <h1>{article.title}</h1>
+      <p className="itk-deck">{article.summary}</p>
+      <img className="itk-article-image" src={article.image} alt={`${article.company} – ${article.title}`}/>
+      <div className="itk-article-layout">
+        <div className="itk-article-copy">
+          <p className="itk-lead">{article.lead}</p>
+          <Section title="Företagets historik">{article.history}</Section>
+          <Section title="Produkter och erbjudande">{article.products}</Section>
+          <Section title="Tekniken bakom">{article.technology}</Section>
+          <Section title="Aktuella jobb"><>{article.jobs} <a href={article.sources[0].href} target="_blank" rel="noreferrer">Se aktuella möjligheter <ExternalLink size={14}/></a></></Section>
+          <section className="itk-sources"><h2>Källor</h2><ul>{article.sources.map(source => <li key={source.href}><a href={source.href} target="_blank" rel="noreferrer">{source.label} <ExternalLink size={14}/></a></li>)}</ul></section>
+        </div>
+        <aside className="itk-share"><span>Dela inlägget</span><a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`${window.location.origin}${window.location.pathname}#/it-kollen/${article.slug}`)}`} target="_blank" rel="noreferrer"><Linkedin size={18}/> Dela på LinkedIn</a></aside>
+      </div>
+    </article> : <>
+      <section className="itk-hero">
+        <div><div className="itk-eyebrow"><i/> TEKNIK I HELA SVERIGE · UPPSALA</div><h1>IT-kollen<span>.</span></h1><p>Aktuella IT-nyheter, svenska teknikföretag och människorna som bygger framtidens digitala Sverige.</p><a className="itk-link-button" href="https://www.linkedin.com/groups/40610781/" target="_blank" rel="noreferrer">Följ gruppen på LinkedIn <ArrowUpRight size={17}/></a></div>
+        <div className="itk-hero-badge"><ItKollenMark/><strong>Tech i hela Sverige</strong><span>3 inlägg i veckan</span></div>
+      </section>
+      <section className="itk-content" aria-labelledby="itk-latest-title">
+        <div className="itk-section-heading"><div><div className="itk-eyebrow"><i/> SENAST PUBLICERAT</div><h2 id="itk-latest-title">Det senaste<span>.</span></h2></div><p>Fördjupningar om bolag, teknik och jobben som formar svensk IT.</p></div>
+        {latest && <a className="itk-feature-card" href={articleHref(latest.slug)}><img src={latest.image} alt=""/><div className="itk-feature-body"><div className="itk-article-meta"><span>{latest.category}</span><span><CalendarDays size={15}/> {new Date(`${latest.date}T12:00:00`).toLocaleDateString('sv-SE', { day: 'numeric', month: 'long', year: 'numeric' })}</span></div><h3>{latest.title}</h3><p>{latest.summary}</p><span className="itk-read">Läs mer <ArrowUpRight size={17}/></span></div></a>}
+      </section>
+      <section className="itk-archive"><div className="itk-section-heading"><div><div className="itk-eyebrow"><i/> ARKIV</div><h2>Alla inlägg<span>.</span></h2></div><p>Äldre nyheter och företagsporträtt från IT-kollen.</p></div><div className="itk-archive-grid">{sortedArticles.map(item => <a className="itk-archive-card" href={articleHref(item.slug)} key={item.slug}><img src={item.image} alt=""/><div><div className="itk-article-meta"><span>{item.category}</span><span>{new Date(`${item.date}T12:00:00`).toLocaleDateString('sv-SE', { day: 'numeric', month: 'short' })}</span></div><h3>{item.title}</h3><span className="itk-read">Läs mer <ArrowUpRight size={16}/></span></div></a>)}</div></section>
+    </>}
+    <footer className="itk-footer"><span><ItKollenMark compact/> IT-kollen</span><span>En del av <a href={BASE_URL}>Ledra</a> · Uppsala</span><a href="https://www.linkedin.com/groups/40610781/" target="_blank" rel="noreferrer">LinkedIn-gruppen <ArrowUpRight size={14}/></a></footer>
+  </main>;
+}
+
+function Section({ title, children }) { return <section className="itk-copy-section"><h2>{title}</h2><p>{children}</p></section>; }
 
 /* Router: GitHub Pages serves one file, so the contact page lives at #/contact.
    Clicking a link only changes the hash, so we listen for hashchange and re-render. */
 function App() {
   const [contact, setContact] = useState(isContactRoute);
+  const [itKollen, setItKollen] = useState(itKollenRoute);
   useEffect(() => {
     const onHash = () => {
       const next = isContactRoute();
       setContact(next);
+      setItKollen(itKollenRoute());
       if (next) window.scrollTo(0, 0);
       else {
         // back on the home page: jump to the section in the hash (e.g. #contact), once it exists
@@ -272,6 +491,7 @@ function App() {
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
   if (contact) return <Suspense fallback={<div className="route-loading">LADDAR KONTAKTSIDAN…</div>}><ContactPage/></Suspense>;
+  if (itKollen) return <ItKollenPage articleSlug={itKollen.split('/')[1] || ''}/>;
   return <Home/>;
 }
 
@@ -323,6 +543,7 @@ function Home() {
           </div>
         </div>
       </section>
+      <LatestItKollen/>
       <section id="about" className="about tilt-section section-pad" aria-labelledby="about-title">
         <div className="about-layout">
           <div className="about-copy">
@@ -346,8 +567,17 @@ function Home() {
       <section id="insikter" className="expertise tilt-section section-pad"><div className="eyebrow">TEKNIK SOM MODERNISERAR</div><h2>Insikter<span className="accent">.</span></h2><p>Teknikval ska lösa verkliga problem. Här är några områden vi arbetar med.</p><div className="skill-grid">{['Docker','Kubernetes','Azure','.NET','AI, LLM & RAG','Kodöversättning med AI','IT-säkerhet','Observability'].map((skill,i)=><div className="skill reveal" key={skill}><span>0{i+1}</span><b>{skill}</b></div>)}</div></section>
       <section id="contact" className="contact tilt-section section-pad"><div className="contact-orb"/><div className="eyebrow">LEDRA · UPPSALA</div><h2>Redo att ligga<br/><em>ett steg före?</em></h2><div className="contact-bottom"><p>Berätta vad som bromsar er eller vad ni vill utveckla.<br/>Vi börjar med ett samtal.</p><a href={contactUrl} className="contact-button">Boka ett kostnadsfritt samtal <ArrowUpRight size={18}/></a></div></section>
     </main>
-    <footer><a className="brand" href="#top" aria-label="Ledra"><LedraMark size={26}/><span>ledra</span></a><span>© 2026 LEDRA · UPPSALA</span><nav aria-label="Sidfot"><a href="#tjanster">TJÄNSTER</a><a href="#projects">PROJEKT</a><a href="#insikter">INSIKTER</a><a href={contactUrl}>KONTAKT</a></nav><a href="#top">TILL SIDANS BÖRJAN ↑</a></footer>
+    <footer><a className="brand" href="#top" aria-label="Ledra"><LedraMark size={26}/><span>ledra</span></a><span>© 2026 LEDRA · UPPSALA</span><nav aria-label="Sidfot"><a href="#tjanster">TJÄNSTER</a><a href="#projects">PROJEKT</a><a href="#/it-kollen">IT-KOLLEN</a><a href="#insikter">INSIKTER</a><a href={contactUrl}>KONTAKT</a></nav><a href="#top">TILL SIDANS BÖRJAN ↑</a></footer>
   </>;
+}
+
+function LatestItKollen() {
+  const item = [...itKollenArticles].sort((a, b) => b.date.localeCompare(a.date))[0];
+  if (!item) return null;
+  return <section className="home-itk" aria-labelledby="home-itk-title">
+    <div className="home-itk-intro"><div className="itk-eyebrow"><i/> IT-KOLLEN · TECH I HELA SVERIGE</div><h2 id="home-itk-title">Det händer i svensk IT<span>.</span></h2><p>Tre gånger i veckan: nyheter, företag och teknik med Uppsala som utgångspunkt.</p><a className="itk-text-link" href="#/it-kollen">Besök IT-kollen <ArrowUpRight size={16}/></a></div>
+    <a className="home-itk-card" href={`#/it-kollen/${item.slug}`}><img src={item.image} alt=""/><div><div className="itk-article-meta"><span>{item.category}</span><span>{new Date(`${item.date}T12:00:00`).toLocaleDateString('sv-SE', { day: 'numeric', month: 'long', year: 'numeric' })}</span></div><h3>{item.title}</h3><p>{item.summary}</p><span className="itk-read">Läs mer <ArrowUpRight size={16}/></span></div></a>
+  </section>;
 }
 
 export default App;
