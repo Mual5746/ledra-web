@@ -72,6 +72,32 @@ export const itKollenArticles = [
       { label: 'IT-kollen på LinkedIn', href: 'https://www.linkedin.com/groups/40610781/' },
     ],
   },
+  {
+    slug: 'dirac-digitaliseringsmyndigheten',
+    date: '2026-12-25',
+    category: 'IT-kollen · Uppsala & digitalisering',
+    title: 'Från Uppsalas ljudforskning till världens bilkupéer',
+    summary: 'Dirac gör ljud bättre med mjukvara, medan PTS och Digg förbereder en gemensam myndighet för Sveriges digitalisering.',
+    image: assetUrl('assets/it-kollen/dirac.png'),
+    company: 'Dirac',
+    lead: 'Vid årsskiftet samlas Post- och telestyrelsen (PTS) och Myndigheten för digital förvaltning (Digg) i Digitaliseringsmyndigheten. Från den 1 januari 2027 får den gemensamma myndigheten ansvar för bland annat elektronisk kommunikation och samordning av offentlig digitalisering. För den som använder PTS e-tjänster är övergången konkret: Bredbandskartan och vissa andra tjänster stängs för planerat underhåll från den 29 december och väntas öppna igen den 12 januari. Det innebär ett tillfälligt avbrott i vissa digitala verktyg, inte att bredbandsnäten stängs. Samtidigt lyfter vi Dirac, ett Uppsalabolag som visar hur svensk forskning kan bli mjukvara med internationella användningsområden.',
+    history: 'Dirac grundades 2001 i Uppsala av två professorer och fyra doktorander med forskning inom signalbehandling som utgångspunkt. Uppsala universitet listar Dirac Research som ett av sina avknoppningsföretag inom elektroteknik. Sedan starten har bolaget utvecklat licensierad ljudbehandling för bland annat fordon och hemelektronik. Huvudkontoret finns i Uppsala, med forsknings- och utvecklingsverksamhet även i Köpenhamn och Bangalore. Ett viktigt steg mot bilindustrin var Dirac Unison: enligt bolagets lansering 2016 var Volvo Car Group den första licenstagaren.',
+    products: 'Dirac utvecklar mjukvara som hjälper högtalare att prestera bättre i den miljö där de används. För hemmaljud finns Dirac Live Room Correction, som justerar ljudet efter rummets egenskaper, och tillägg för bland annat basoptimering. I bilar samarbetar Dirac med tillverkare av fordon och ljudsystem. Ett verifierat exempel är Volvo EX90, där Volvo anger Dirac Unison som en del av det tillgängliga Bowers & Wilkins High-Fidelity-systemet. Lösningen är alltså inte standard i alla EX90-versioner. Det illustrerar hur mjukvara kan skapa nya produktegenskaper i redan avancerad hårdvara.',
+    technology: 'En högtalare låter olika beroende på väggar, säten och lyssnarens placering. Dirac Live använder därför akustiska mätningar från flera positioner för att ta fram digitala filter. Filtren kan korrigera både ljudets frekvensbalans och hur signalerna utvecklas över tid. Det handlar om digital signalbehandling, eller DSP, snarare än att bara ändra volym och bas. Dirac Unison samordnar dessutom flera högtalare som ett system. Kombinationen av matematik, mjukvaruutveckling och akustik är ett konkret exempel på hur svensk specialistkompetens kan skalas internationellt.',
+    jobs: 'Vid kontroll den 25 och 26 december 2026 listade Diracs karriärportal nio konkreta tjänster i Uppsala, utöver en möjlighet till spontanansökan. En av rollerna är Senior Embedded Audio Software Developer – Automotive, en tillsvidaretjänst på heltid där arbetet omfattar utveckling och test av en ljudplattform för inbyggda system. Andra annonser omfattade bland annat Customer Success Engineer och Head of Product. Jobbannonser förändras löpande; se karriärsidan för aktuell status.',
+    sources: [
+      { label: 'Dirac Careers – aktuella tjänster', href: 'https://dirac.careers.haileyhr.app/' },
+      { label: 'Dirac – annons för Senior Embedded Audio Software Developer', href: 'https://dirac.careers.haileyhr.app/en-GB/job/39bab463-1d6c-4895-9ef2-5d3fe7213eb3/8e98a7fa-cc0f-4df8-acbc-ad7866d4dccd/2fb34513-f7b4-40f5-81fd-775136cd8c4f' },
+      { label: 'PTS – sammanslagning och planerade e-tjänstavbrott', href: 'https://pts.se/om-oss/fran-pts-till-digitaliseringsmyndigheten--praktisk-information/' },
+      { label: 'Digg – uppdrag och förändringar efter årsskiftet', href: 'https://www.digg.se/om-oss/nyheter/ovriga-nyheter-fran-digg/nyheter/2026-12-02-snart-blir-vi-digitaliseringsmyndigheten---sa-kontaktar-du-oss-efter-arsskiftet' },
+      { label: 'Dirac – företagets bakgrund, huvudkontor och verksamhet', href: 'https://www.dirac.com/about-us' },
+      { label: 'Uppsala universitet – avknoppningsföretag inom elektroteknik', href: 'https://www.uu.se/institution/elektroteknik/samverkan/avknoppningsforetag' },
+      { label: 'Dirac Live – rumskorrigering och digitala filter', href: 'https://www.dirac.com/products/room-correction' },
+      { label: 'Dirac – lanseringen av Unison 2016', href: 'https://www.dirac.com/press/2016-2-11-introducing-dirac-unison-an-entirely-new-approach-to-sound-optimization' },
+      { label: 'Volvo Cars – EX90:s ljudsystem och Dirac Unison', href: 'https://www.volvocars.com/se/cars/ex90-electric/technology/' },
+      { label: 'IT-kollen – originalinlägget på LinkedIn, 25 december 2026', href: 'https://www.linkedin.com/feed/update/urn:li:groupPost:40610781-7542146296917225472' },
+    ],
+  },
 ];
 // Start fetching the prism scene as the portfolio loads, before the intro needs it.
 // Phones (and devices without WebGL) get a light CSS intro; only desktops load the 3D one.
