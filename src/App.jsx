@@ -124,6 +124,7 @@ export const itKollenArticles = [
       { label: '46elks – API-dokumentation', href: 'https://46elks.se/docs/overview' },
       { label: '46elks – egen infrastruktur, operatörskopplingar och företagslösningar', href: 'https://46elks.se/business' },
       { label: '46elks – Sender ID Protection för SMS', href: 'https://46elks.se/products/senderid-protection' },
+      { label: 'IT-kollen – originalinlägget på LinkedIn, 28 december 2026', href: 'https://www.linkedin.com/feed/update/urn:li:groupPost:40610781-7543301283219406848' },
     ],
   },
 ];
