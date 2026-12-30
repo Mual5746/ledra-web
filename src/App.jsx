@@ -160,6 +160,7 @@ export const itKollenArticles = [
       { label: 'Affärsvärlden – avtalet mellan Pricer och Medi-Market', href: 'https://www.affarsvarlden.se/borsnyheter/pricer-tecknar-avtal-med-medi-market-omfattar-over-400-butiker' },
       { label: 'Drömarbetsstaden Uppsala – Trippus historia och lösningar', href: 'https://dromarbetsstaden.se/trippus-ser-till-att-eventen-fungerar/' },
       { label: 'Allabolag – registrering år 2000 och adress i Uppsala', href: 'https://www.allabolag.se/foretag/trippus-event-solutions-ab/uppsala/konsulter/2K1SFRQI5YF3I' },
+      { label: 'IT-kollen – originalinlägget på LinkedIn', href: 'https://www.linkedin.com/feed/update/urn:li:groupPost:40610781-7543963617856204800' },
     ],
   },
 ];
