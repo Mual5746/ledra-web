@@ -135,7 +135,15 @@ export const itKollenArticles = [
     summary: 'Pricer ska digitalisera över 400 hälsobutiker i Europa och Uppsalabolaget Trippus automatiserar allt från biljettköp till incheckning. Dessutom: börskollen den 29 december.',
     image: assetUrl('assets/it-kollen/trippus.png'),
     company: 'Trippus',
-    lead: 'Den 28 december meddelade svenska Pricer att bolaget tecknat ett avtal med hälsokedjan Medi-Market om digitalisering av mer än 400 europeiska butiker under fem år. Den molnbaserade plattformen Pricer Plaza och elektroniska hyllkantsetiketter ska göra prisuppdateringar automatiska och ge butiksteam möjlighet att styra pris- och produktinformation centralt. Uppgifterna avser ett avtal och en planerad utrullning, inte redan färdigställda butiker. Pricer rättade samma dag pressmeddelandets hänvisning till EU:s marknadsmissbruksförordning; avtalets övriga innehåll ändrades inte. Inför nyår uppmärksammar vi också Trippus, ett Uppsalabolag som tar bort manuellt arbete från en helt annan vardag: evenemang. Börskoll (stängning 29 december 2026): Av IT-kollens urval av sju svenska techaktier steg Mycronic mest (+2,17 %) efter orderbeskedet den 28 december om sju SLX-maskritare för 44–47 miljoner USD. Truecaller B gick svagast (−1,11 %); vi hittade ingen tydlig ny bolagsnyhet som förklarar nedgången. Övriga: Sectra B +1,09 %, Sinch +0,71 %, Ericsson B +0,13 %, Hexagon B och Pricer B 0,00 %. Detta är ett redaktionellt urval på Stockholmsbörsen, inte hela tekniksektorn.',
+    lead: 'Den 28 december meddelade svenska Pricer att bolaget tecknat ett avtal med hälsokedjan Medi-Market om digitalisering av mer än 400 europeiska butiker under fem år. Den molnbaserade plattformen Pricer Plaza och elektroniska hyllkantsetiketter ska göra prisuppdateringar automatiska och ge butiksteam möjlighet att styra pris- och produktinformation centralt. Uppgifterna avser ett avtal och en planerad utrullning, inte redan färdigställda butiker. Pricer rättade samma dag pressmeddelandets hänvisning till EU:s marknadsmissbruksförordning; avtalets övriga innehåll ändrades inte. Inför nyår uppmärksammar vi också Trippus, ett Uppsalabolag som tar bort manuellt arbete från en helt annan vardag: evenemang.',
+    market: {
+      title: 'Börskollen – 29 december 2026',
+      paragraphs: [
+        'Störst uppgång: Mycronic (+2,17 %) efter orderbeskedet den 28 december om sju SLX-maskritare för 44–47 miljoner USD.',
+        'Störst nedgång: Truecaller B (−1,11 %). Ingen tydlig verifierad bolagsnyhet har identifierats som förklarar nedgången.',
+        'Övriga i urvalet: Sectra B +1,09 %, Sinch +0,71 %, Ericsson B +0,13 %, Hexagon B och Pricer B 0,00 %. Jämförelsen gäller IT-kollens urval av sju svenska techaktier på Stockholmsbörsen, inte hela tekniksektorn.',
+      ],
+    },
     history: 'Trippus Event Solutions etablerades i Uppsala år 2000 och har sitt kontor på Kungsgatan 62. Bolaget utvecklar en egen plattform för arrangörer av möten, konferenser och evenemang. Enligt företagets egen presentation har teamet omkring 40 medarbetare totalt. Under pandemin satsade Trippus på digitala eventlösningar och har sedan dess fortsatt att stödja fysiska, digitala och hybrida evenemang. Företaget uppger att det utsetts till Gasellföretag fem år i rad 2013–2017.',
     products: 'Plattformen samlar arrangörens inbjudningar, anmälningsformulär, biljettalternativ och betalningar. Deltagare kan få en eventapp med exempelvis schema och biljett, medan arrangören hanterar incheckning, namnskyltar och uppföljning. Ett lokalt exempel är Uppsala Fashion Weekend, där Uppsala City enligt Trippus kundcase använde olika priser för sitt- och ståplatser, bokning och betalning online, SMS med eventapp och elektronisk biljettkontroll. Efter evenemanget kunde arrangören följa upp deltagarnas upplevelse med enkäter.',
     technology: 'Trippus levereras som en molnbaserad SaaS-plattform där flera steg i evenemangsflödet knyts samman. En incheckning kan till exempel koppla en digital biljett till deltagaruppgifterna och automatisera utskrift av namnskyltar på plats. Företaget beskriver även sin AI-assistent Eventus som ett stöd för att konfigurera anmälningar, betalningar, kommunikation och uppföljning. Målet är att frigöra tid för värdskap och innehåll – inte att ersätta det mänskliga mötet. Precis som Pricers digitala prisskyltar visar Trippus hur svensk produktutveckling kan minska upprepade manuella arbetsmoment.',
@@ -532,11 +540,12 @@ function ItKollenPage({ articleSlug = '' }) {
       <img className="itk-article-image" src={article.image} alt={`${article.company} – ${article.title}`}/>
       <div className="itk-article-layout">
         <div className="itk-article-copy">
-          <p className="itk-lead">{article.lead}</p>
+          <Section title="IT-nyheten">{article.lead}</Section>
           <Section title="Företagets historik">{article.history}</Section>
           <Section title="Produkter och erbjudande">{article.products}</Section>
           <Section title="Tekniken bakom">{article.technology}</Section>
           <Section title="Aktuella jobb"><>{article.jobs} <a href={article.sources[0].href} target="_blank" rel="noreferrer">Se aktuella möjligheter <ExternalLink size={14}/></a></></Section>
+          {article.market && <Section title={article.market.title} paragraphs={article.market.paragraphs}/>}
           <section className="itk-sources"><h2>Källor</h2><ul>{article.sources.map(source => <li key={source.href}><a href={source.href} target="_blank" rel="noreferrer">{source.label} <ExternalLink size={14}/></a></li>)}</ul></section>
         </div>
         <aside className="itk-share"><span>Dela inlägget</span><a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`${window.location.origin}${window.location.pathname}#/it-kollen/${article.slug}`)}`} target="_blank" rel="noreferrer"><Linkedin size={18}/> Dela på LinkedIn</a></aside>
@@ -556,7 +565,7 @@ function ItKollenPage({ articleSlug = '' }) {
   </main>;
 }
 
-function Section({ title, children }) { return <section className="itk-copy-section"><h2>{title}</h2><p>{children}</p></section>; }
+function Section({ title, children, paragraphs }) { return <section className="itk-copy-section"><h2>{title}</h2>{paragraphs ? paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>) : <p>{children}</p>}</section>; }
 
 /* Router: GitHub Pages serves one file, so the contact page lives at #/contact.
    Clicking a link only changes the hash, so we listen for hashchange and re-render. */
