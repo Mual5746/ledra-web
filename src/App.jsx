@@ -171,6 +171,102 @@ export const itKollenArticles = [
       { label: 'IT-kollen – originalinlägget på LinkedIn', href: 'https://www.linkedin.com/feed/update/urn:li:groupPost:40610781-7543963617856204800' },
     ],
   },
+  {
+    "slug": "stream-analyze-enea-edge-ai",
+    "date": "2027-01-01",
+    "category": "IT-kollen · Uppsala & Edge AI",
+    "title": "När maskiner tänker själva – Stream Analyze från Uppsala",
+    "summary": "Enea anpassar sin verksamhet och satsar vidare på AI. Uppsalabolaget Stream Analyze visar hur maskiner kan analysera sensordata direkt på plats. Dessutom: börsårets sista handelsdag.",
+    "company": "Stream Analyze",
+    "lead": "Den 30 december 2026 meddelade det svenska telekom- och cybersäkerhetsbolaget Enea att man planerar att samordna produktutbudet och minska personalstyrkan med omkring 40 tjänster, främst utanför Sverige, i början av 2027. Enligt Enea har bland annat stigande hårdvarupriser och geopolitisk osäkerhet fått kunder att senarelägga investeringar. Omställningen innebär en beräknad engångskostnad på 22 miljoner kronor för fjärde kvartalet 2026. En betydande del av de löpande besparingarna ska enligt bolaget återinvesteras, bland annat i AI. Aktien föll 22,1 % under årets sista handelsdag enligt Placera. Enea ingår inte i IT-kollens sjubolagsurval. Nyheten illustrerar hur svenska mjukvaruföretag behöver balansera investeringar i ny teknik med efterfrågan och kostnader.",
+    "history": "Stream Analyze grundades i Uppsala 2015 och har rötter i forskning om databaser och analys av dataströmmar. I företagets egen historik beskrivs hur astronomers behov av att snabbt bearbeta mycket stora datamängder bidrog till forskningsinriktningen redan kring år 2000. Stream Analyze Sweden AB redovisade 19 anställda i bokslutet för 2024; siffran gäller det svenska bolaget, inte en verifierad aktuell personalstyrka på Uppsalakontoret. Under 2026 meddelade bolaget att MOOR Holding investerat för att stödja den kommersiella expansionen. Bolagets verksamhet omfattar bland annat tillverkning, transporter och energi.",
+    "products": "Stream Analyze Platform hjälper företag att hitta användbara mönster direkt i data från uppkopplade maskiner. Ett konkret exempel ur bolagets eget kundcase är en gruvlastare där svag uppkoppling försvårade molnbaserad övervakning. Genom att analysera data från flera sensorer ombord kunde systemet upptäcka tecken på problem i växellådan och upplysa föraren. När uppkopplingen återkom kunde information även skickas till den centrala övervakningen. Kunden namnges inte i det aktuella caset och resultaten är bolagets egna uppgifter. Andra användningsområden omfattar övervakning av fordonsflottor och tillverkningsprocesser.",
+    "technology": "Edge AI betyder här att analys och AI-modeller körs nära datakällan, exempelvis på en industridator eller i en uppkopplad maskin. Stream Analyze Engine bearbetar dataströmmar lokalt, medan SA Studio används för att utveckla och distribuera modeller. På så sätt behöver inte hela den råa dataströmmen skickas vidare till ett centralt system. Beroende på tillämpning kan det minska behovet av överföring och ge snabbare respons även vid bristfällig uppkoppling. Tekniken kombinerar dataströmmar, statistisk analys, signalbehandling och maskininlärning. Det är ett konkret exempel på hur svensk forskning inom datavetenskap kan bli praktisk mjukvara för industrin.",
+    "jobs": "Vid kontroll den 1 januari 2027 kunde ingen aktuell annonserad IT-tjänst hos Stream Analyze i Uppsala verifieras. Företagets officiella kontaktsida finns nedan; ingen separat karriärsida med aktuella annonser kunde bekräftas.",
+    "market": {
+      "title": "Börskollen – 30 december 2026",
+      "paragraphs": [
+        "Störst uppgång: Hexagon B +0,74 % till 109,20 kr, jämfört med 108,40 kr föregående handelsdag. Ingen specifik verifierad bolagsnyhet har identifierats som förklarar just dagens uppgång.",
+        "Störst nedgång: Mycronic −1,25 % till 316,80 kr från 320,80 kr efter föregående handelsdags uppgång på 2,17 %. Ingen specifik verifierad bolagsnyhet förklarar dagens nedgång.",
+        "Övriga i urvalet: Ericsson B +0,53 %, Sinch +0,09 %, Truecaller B −0,13 %, Sectra B −0,56 % och Pricer B −0,84 %. Avgränsningen är IT-kollens sju bevakade svenska techaktier noterade på Stockholmsbörsen, inte hela tekniksektorn. 30 december var börsårets sista handelsdag."
+      ]
+    },
+    "sources": [
+      {
+        "label": "Stream Analyze – kontaktsida",
+        "href": "https://www.streamanalyze.com/contact-us"
+      },
+      {
+        "label": "Enea – pressmeddelande om omstrukturering, 30 december 2026",
+        "href": "https://www.enea.com/sv/news/press-releases/enea-inleder-omstruktureringsprogram/"
+      },
+      {
+        "label": "Placera – börsårets sista handelsdag och Eneas kursrörelse",
+        "href": "https://www.placera.se/nyheter/borsaret-slutar-pa-plus-17-for-storbolagen-2026-12-30"
+      },
+      {
+        "label": "Stream Analyze – företagets historik och forskningsbakgrund",
+        "href": "https://www.streamanalyze.com/our-history"
+      },
+      {
+        "label": "Allabolag – personaluppgifter i svenska bolagets bokslut 2024",
+        "href": "https://www.allabolag.se/nyckeltal/stream-analyze-sweden-ab/uppsala/internet-konsulter-operat%C3%B6rer/2KG58LTI5YFHL"
+      },
+      {
+        "label": "Hitta/Dun & Bradstreet – bolagsuppgifter och antal anställda",
+        "href": "https://www.hitta.se/f%C3%B6retagsinformation/stream%2Banalyze%2Bsweden%2Bab/5590006481"
+      },
+      {
+        "label": "Stream Analyze – investering och expansion under 2026",
+        "href": "https://www.streamanalyze.com/stream-analyze-ab-blog/stream-analyze-secures-new-investment-from-moor-holding-and-brings-in-new-leadership-to-scale-edge-ai-globally"
+      },
+      {
+        "label": "Stream Analyze – plattform, sensorer och Edge AI",
+        "href": "https://www.streamanalyze.com/platform-overview"
+      },
+      {
+        "label": "Stream Analyze – exempel på förebyggande underhåll i gruvlastare",
+        "href": "https://www.streamanalyze.com/stories/increasing-uptime-in-mining-loaders"
+      },
+      {
+        "label": "Stream Analyze – fordonsflottor och analys i realtid",
+        "href": "https://www.streamanalyze.com/stories/enhancing-operational-efficiency-in-truck-fleet-management"
+      },
+      {
+        "label": "Fordonskomponentgruppen – att hantera stora datamängder nära källan",
+        "href": "https://www.fkg.se/se/aktuellt-nyheter/forsta-hjalpen-nar-datan-svammar-over"
+      },
+      {
+        "label": "Stock Analysis – Hexagon B, historisk kursdata",
+        "href": "https://stockanalysis.com/quote/sto/HEXA.B/history/"
+      },
+      {
+        "label": "Stock Analysis – Mycronic, historisk kursdata",
+        "href": "https://stockanalysis.com/quote/sto/MYCR/history/"
+      },
+      {
+        "label": "Investing.com – Ericsson B, historisk kursdata",
+        "href": "https://www.investing.com/equities/ericsson-b-historical-data"
+      },
+      {
+        "label": "Investing.com – Sinch, historisk kursdata",
+        "href": "https://www.investing.com/equities/clx-communications-ab-historical-data"
+      },
+      {
+        "label": "Investing.com – Truecaller B, historisk kursdata",
+        "href": "https://www.investing.com/equities/truecaller-ab-historical-data"
+      },
+      {
+        "label": "Investing.com – Sectra B, historisk kursdata",
+        "href": "https://www.investing.com/equities/sectra-ab-historical-data"
+      },
+      {
+        "label": "Investing.com – Pricer B, historisk kursdata",
+        "href": "https://uk.investing.com/equities/pricer-b-historical-data"
+      }
+    ],
+    "image": assetUrl('assets/it-kollen/stream-analyze.png')
+  },
 ];
 // Start fetching the prism scene as the portfolio loads, before the intro needs it.
 // Phones (and devices without WebGL) get a light CSS intro; only desktops load the 3D one.
